@@ -1,0 +1,96 @@
+[workspace]
+members = ["examples/chat_unsend"]
+resolver = "2"
+
+[package]
+name = "waterui-transition"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+authors = ["Lexo Liu <me@lexo.cool>"]
+license = "Apache-2.0 OR MIT"
+readme = "README.md"
+repository = "https://github.com/water-rs/transition"
+description = "GPU pixel view transitions for WaterUI: Disintegrate, Dissolve, Pixelate, Burn, and Shatter"
+keywords = ["transition", "animation", "gpu", "wgpu", "waterui"]
+categories = ["gui", "graphics"]
+
+[lints.rust]
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+correctness = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+suspicious = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+multiple_crate_versions = "allow"
+
+[dependencies]
+waterui-core = { version = "0.5.1", default-features = false }
+waterui-graphics = { version = "0.5.1", default-features = false, features = ["gpu"] }
+waterui-structural-transition = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-particle = { version = "0.2.0", default-features = false }
+bytemuck = { version = "1.25", default-features = false, features = ["derive"] }
+shaderloom = { version = "0.2.1", default-features = false, features = ["runtime"] }
+
+[build-dependencies]
+shaderloom = { version = "0.2.1", default-features = false, features = ["build"] }
+
+[dev-dependencies]
+pollster = "1.0"
+waterui-animation = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-graphics = { version = "0.5.1", default-features = false, features = ["gpu", "image-decode"] }
+
+[package.metadata.cargo-machete]
+ignored = ["shaderloom"]
+
+[patch.crates-io]
+waterui-particle = { git = "https://github.com/water-rs/particle", branch = "main" }
+
+# The framework follows water-rs/waterui's `main` branch; `Cargo.lock` records
+# the exact commit.
+cherenkov = { git = "https://github.com/water-rs/waterui", branch = "main" }
+cherenkov-gpu = { git = "https://github.com/water-rs/waterui", branch = "main" }
+filtrate = { git = "https://github.com/water-rs/waterui", branch = "main" }
+filtrate-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+filtrate-derive = { git = "https://github.com/water-rs/waterui", branch = "main" }
+
+waterui = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-assets = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-assets-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-assets-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-assets-planner = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-backend-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-controls = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-form = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-graphics = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-layout = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-locale = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-navigation = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-shape = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-signal = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-text = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-url = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-watcher-set = { git = "https://github.com/water-rs/waterui", branch = "main" }
+
+waterkit-build = { git = "https://github.com/water-rs/waterkit", branch = "main" }
+waterkit-clipboard = { git = "https://github.com/water-rs/waterkit", branch = "main" }
+waterkit-core = { git = "https://github.com/water-rs/waterkit", branch = "main" }
+waterkit-dialog = { git = "https://github.com/water-rs/waterkit", branch = "main" }
+waterkit-fs = { git = "https://github.com/water-rs/waterkit", branch = "main" }
+
+waterui-svg = { git = "https://github.com/water-rs/svg", branch = "main" }
+shaderloom = { git = "https://github.com/water-rs/shaderloom", branch = "main" }
+wgpu-external-frame = { git = "https://github.com/water-rs/wgpu-external-frame", branch = "main" }
+suiteki = { git = "https://github.com/water-rs/suiteki", branch = "main" }
