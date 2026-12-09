@@ -46,7 +46,6 @@ shaderloom = { version = "0.2.1", default-features = false, features = ["build"]
 [dev-dependencies]
 pollster = "1.0"
 waterui-animation = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
-waterui-graphics = { version = "0.5.1", default-features = false, features = ["gpu", "image-decode"] }
 
 [package.metadata.cargo-machete]
 ignored = ["shaderloom"]

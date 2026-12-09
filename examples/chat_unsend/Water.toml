@@ -1,4 +1,0 @@
-[package]
-type = "playground"
-name = "Chat Unsend Demo"
-bundle_identifier = "com.waterui.example.chat-unsend"

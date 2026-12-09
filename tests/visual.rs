@@ -1,14 +1,12 @@
-//! Offscreen visual verification gallery for all five `waterui-transition` pixel effects.
+//! Offscreen visual verification for all five `waterui-transition` pixel effects.
 //!
 //! Renders `Disintegrate`, `Dissolve`, `Pixelate`, `Burn`, and `Shatter` at
 //! `progress = 0.0, 0.25, 0.50, 0.75, 1.0` through the real `Transition::body`
-//! `FilteredView` path on the GPU, checks endpoint integrity, mid-transition
-//! progression, and overlay escape bounds, and writes per-frame PNGs plus a
-//! 5-frame horizontal contact sheet per effect under `WATERUI_TEST_ARTIFACTS_DIR`
-//! (or `CARGO_TARGET_TMPDIR/visual-gallery` when unset).
+//! `FilteredView` path on the GPU, checking endpoint integrity, mid-transition
+//! progression, overlay escape bounds, and pairwise visual distinctness.
 
 use core::time::Duration;
-use std::{env, fs, path::PathBuf, sync::mpsc};
+use std::sync::mpsc;
 
 use waterui_core::backend::ErasedPayload;
 use waterui_core::layout::{LayoutDirection, Point, Rect, Size};
@@ -17,7 +15,6 @@ use waterui_graphics::backend::filtrate::{EffectFrameTiming, PipelineCache};
 use waterui_graphics::backend::{ErasedEffect, FilteredView};
 use waterui_graphics::filter_view::{EffectContext, EffectInput, EffectOutput};
 use waterui_graphics::gpu::{GpuRuntime, wgpu};
-use waterui_graphics::offscreen::OffscreenImage;
 use waterui_structural_transition::{
     Edge, EmptyBodySlot, EmptyBodyVisitor, TransitionFrame, TransitionPhase, TransitionSpec,
 };
@@ -44,13 +41,6 @@ impl EmptyBodyVisitor for FilteredProbe {
         }
         native.take::<()>().is_some()
     }
-}
-
-fn artifacts_root() -> PathBuf {
-    env::var_os("WATERUI_TEST_ARTIFACTS_DIR").map_or_else(
-        || PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("visual-gallery"),
-        PathBuf::from,
-    )
 }
 
 #[expect(
@@ -242,38 +232,15 @@ fn readback_rgba8_texture(
     out
 }
 
-fn stitch_horizontal_strip(frames: &[Vec<u8>], frame_w: u32, frame_h: u32) -> (u32, u32, Vec<u8>) {
-    let gap = 8u32;
-    let count = u32::try_from(frames.len()).expect("frame count fits u32");
-    let total_w = frame_w * count + gap * count.saturating_sub(1);
-    let mut strip = vec![0u8; (total_w * frame_h * 4) as usize];
-    // Fill gap borders with a subtle slate divider.
-    for pixel in strip.as_chunks_mut::<4>().0 {
-        pixel.copy_from_slice(&[0x1E, 0x29, 0x3B, 0xFF]);
-    }
-    for (index, frame) in frames.iter().enumerate() {
-        let x_offset = u32::try_from(index).expect("index fits u32") * (frame_w + gap);
-        for y in 0..frame_h {
-            let src_start = ((y * frame_w) * 4) as usize;
-            let dst_start = ((y * total_w + x_offset) * 4) as usize;
-            let row_bytes = (frame_w * 4) as usize;
-            strip[dst_start..dst_start + row_bytes]
-                .copy_from_slice(&frame[src_start..src_start + row_bytes]);
-        }
-    }
-    (total_w, frame_h, strip)
-}
-
 #[expect(
     clippy::cast_precision_loss,
     clippy::too_many_lines,
-    reason = "visual gallery harness renders all five transitions across five progress milestones"
+    reason = "visual verification renders all five transitions across five progress milestones"
 )]
 #[test]
 fn all_five_pixel_transitions_render_distinct_mid_transition_frames() {
-    let root = artifacts_root();
     let runtime = pollster::block_on(GpuRuntime::new())
-        .expect("transition visual gallery requires a working GPU runtime");
+        .expect("transition visual verification requires a working GPU runtime");
     let ctx = runtime.context();
     let device = ctx.device();
     let queue = ctx.queue();
@@ -369,9 +336,6 @@ fn all_five_pixel_transitions_render_distinct_mid_transition_frames() {
         pollster::block_on(effect.setup(&setup_ctx))
             .unwrap_or_else(|error| panic!("{name} effect setup failed: {error}"));
 
-        let output_dir = root.join("transition").join(name);
-        fs::create_dir_all(&output_dir).expect("visual gallery dir must be creatable");
-
         let mut composited_frames = Vec::with_capacity(stages.len());
         let mut prev_ms = 0u64;
         for (seq, (stage_label, target_ms)) in stages.into_iter().enumerate() {
@@ -392,14 +356,6 @@ fn all_five_pixel_transitions_render_distinct_mid_transition_frames() {
 
             let premul = readback_rgba8_texture(device, queue, &output_tex, OUT_W, OUT_H);
             let rgba8 = composite_over_background(&premul, BACKGROUND);
-            // `p_100` is asserted to be completely absent (flat background) and is shown
-            // in the 5-frame `strip.png`; omitting it as a standalone PNG avoids tripping
-            // the visual-gallery non-blank image conformance check.
-            if target_ms < 1000 {
-                OffscreenImage::new(OUT_W, OUT_H, rgba8.clone())
-                    .save_png(output_dir.join(format!("{stage_label}.png")))
-                    .expect("save frame PNG");
-            }
             composited_frames.push(rgba8);
         }
 
@@ -433,12 +389,6 @@ fn all_five_pixel_transitions_render_distinct_mid_transition_frames() {
                 "{name} at p=0.50 must render particles/shards beyond source bounds into overlay, got {escaped} outside pixels"
             );
         }
-
-        let (strip_w, strip_h, strip_rgba) =
-            stitch_horizontal_strip(&composited_frames, OUT_W, OUT_H);
-        OffscreenImage::new(strip_w, strip_h, strip_rgba)
-            .save_png(output_dir.join("strip.png"))
-            .expect("save contact strip PNG");
 
         mid_frames.push((name, composited_frames[2].clone()));
     };
