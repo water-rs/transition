@@ -187,6 +187,7 @@ fn removal_and_insertion_progress_directions_drive_all_five_effects() {
         format,
         usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
     let solid = [40u8, 140, 240, 255].repeat(64 * 32);
     queue.write_texture(
@@ -222,6 +223,7 @@ fn removal_and_insertion_progress_directions_drive_all_five_effects() {
         format,
         usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
 
     let frame = TransitionFrame::new(

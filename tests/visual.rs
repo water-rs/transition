@@ -261,6 +261,7 @@ fn all_five_pixel_transitions_render_distinct_mid_transition_frames() {
         format,
         usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
     queue.write_texture(
         wgpu::TexelCopyTextureInfo {
@@ -295,6 +296,7 @@ fn all_five_pixel_transitions_render_distinct_mid_transition_frames() {
         format,
         usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
 
     let frame = TransitionFrame::new(
