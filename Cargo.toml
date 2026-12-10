@@ -35,7 +35,7 @@ multiple_crate_versions = "allow"
 [dependencies]
 waterui-core = { version = "0.5.1", default-features = false }
 waterui-graphics = { version = "0.5.1", default-features = false, features = ["gpu"] }
-waterui-structural-transition = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
+waterui-structural-transition = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
 waterui-particle = { version = "0.2.0", default-features = false }
 bytemuck = { version = "1.25", default-features = false, features = ["derive"] }
 shaderloom = { version = "0.4.0", default-features = false, features = ["runtime"] }
@@ -45,7 +45,7 @@ shaderloom = { version = "0.4.0", default-features = false, features = ["build"]
 
 [dev-dependencies]
 pollster = "1.0"
-waterui-animation = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
+waterui-animation = { version = "0.5.1", git = "https://github.com/water-rs/waterui", branch = "main" }
 
 [package.metadata.cargo-machete]
 ignored = ["shaderloom"]
@@ -53,34 +53,34 @@ ignored = ["shaderloom"]
 [patch.crates-io]
 waterui-particle = { git = "https://github.com/water-rs/particle", branch = "main" }
 
-# The framework follows water-rs/waterui's `feat/upgrade-wgpu-31` branch until
-# the wgpu 31 PR merges; `Cargo.lock` records the exact commit.
-cherenkov = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-cherenkov-gpu = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-filtrate = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-filtrate-core = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-filtrate-derive = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
+# The framework follows water-rs/waterui's `main` branch; `Cargo.lock` records
+# the exact commit.
+cherenkov = { git = "https://github.com/water-rs/waterui", branch = "main" }
+cherenkov-gpu = { git = "https://github.com/water-rs/waterui", branch = "main" }
+filtrate = { git = "https://github.com/water-rs/waterui", branch = "main" }
+filtrate-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+filtrate-derive = { git = "https://github.com/water-rs/waterui", branch = "main" }
 
-waterui = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-assets = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-assets-core = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-assets-macros = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-assets-planner = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-backend-core = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-controls = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-core = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-form = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-graphics = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-layout = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-locale = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-macros = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-navigation = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-shape = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-signal = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-text = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-url = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
-waterui-watcher-set = { git = "https://github.com/water-rs/waterui", branch = "feat/upgrade-wgpu-31" }
+waterui = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-assets = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-assets-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-assets-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-assets-planner = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-backend-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-controls = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-core = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-form = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-graphics = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-icon = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-internal = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-layout = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-locale = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-macros = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-navigation = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-shape = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-signal = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-text = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-url = { git = "https://github.com/water-rs/waterui", branch = "main" }
+waterui-watcher-set = { git = "https://github.com/water-rs/waterui", branch = "main" }
 
 waterui-svg = { git = "https://github.com/water-rs/svg", branch = "main" }
