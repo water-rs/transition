@@ -36,6 +36,8 @@ jobs:
       - uses: release-plz/git-config@v0.1.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: crates-io-auth
       - run: >-
           release-plz release
           --git-token "${GITHUB_TOKEN}"
@@ -43,6 +45,7 @@ jobs:
           --forge github
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates-io-auth.outputs.token }}
 
   release-pr:
     name: Prepare the next release
